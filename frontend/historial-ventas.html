@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synkora | Historial de ventas</title>
+
+    <link rel="stylesheet" href="css/historial-ventas.css">
+    <script src="js/historial-ventas.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">S</span>
+            <span>synkora</span>
+        </a>
+
+        <p class="menu-label">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item">
+                ▦ Panel operativo
+            </a>
+
+            <a href="inventario.html" class="menu-item">
+                ▤ Inventario
+            </a>
+
+            <a href="ventas.html" class="menu-item">
+                ↗ Ventas
+            </a>
+
+            <a href="historial-ventas.html" class="menu-item active">
+                ◷ Historial de ventas
+            </a>
+            <a href="clientes.html" class="menu-item">♙ Clientes</a>
+            <a href="gastos.html" class="menu-item">◷ Gastos</a>
+            <a href="reportes.html" class="menu-item">▥ Reportes</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="avatar" id="userAvatar">U</div>
+
+            <div class="user-info">
+                <strong id="userName">Usuario</strong>
+                <span id="userRole">Miembro</span>
+            </div>
+
+            <button id="btnLogout" type="button" title="Cerrar sesión">
+                ↗
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">GESTIÓN COMERCIAL</p>
+                <h1>Historial de ventas</h1>
+                <p class="muted">
+                    Consulta las ventas registradas en tu empresa.
+                </p>
+            </div>
+
+            <a href="ventas.html" class="primary-button">
+                + Registrar venta
+            </a>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total de ventas</span>
+                <strong id="totalVentas">—</strong>
+                <small>Ventas registradas</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Ingresos acumulados</span>
+                <strong id="ingresosTotales">—</strong>
+                <small>Importe de las ventas completadas</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Última venta</span>
+                <strong id="ultimaVenta">—</strong>
+                <small>Fecha de registro más reciente</small>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="toolbar">
+                <div>
+                    <h2>Ventas registradas</h2>
+                    <p class="muted">
+                        Aquí aparecerán las últimas 100 ventas.
+                    </p>
+                </div>
+
+                <button id="btnActualizar" type="button">
+                    Actualizar
+                </button>
+            </div>
+
+            <input
+                id="busqueda"
+                type="search"
+                placeholder="Buscar por número, cliente o vendedor..."
+                aria-label="Buscar ventas"
+            >
+
+            <div id="mensaje" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N.º de venta</th>
+                            <th>Cliente</th>
+                            <th>Vendedor</th>
+                            <th>Productos</th>
+                            <th>Fecha</th>
+                            <th>Método de pago</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaVentas">
+                        <tr>
+                            <td colspan="8">
+                                Cargando historial de ventas...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="contadorVentas" class="table-footer">
+                Consultando ventas...
+            </p>
+        </section>
+
+        <footer>
+            © 2026 Synkora · Gestión inteligente para tu negocio
+        </footer>
+    </main>
+</body>
+</html>

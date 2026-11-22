@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synkora | Clientes</title>
+    <link rel="stylesheet" href="css/clientes.css">
+    <script src="js/clientes.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Synkora</h2>
+                <span>Business Management</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <p class="menu-label">MENÚ PRINCIPAL</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="inventario.html" class="menu-link">
+                <span>▤</span> Inventario
+            </a>
+
+            <a href="ventas.html" class="menu-link">
+                <span>↗</span> Ventas
+            </a>
+
+            <a href="clientes.html" class="menu-link active">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="gastos.html" class="menu-link">
+                <span>◷</span> Gastos
+            </a>
+
+            <a href="reportes.html" class="menu-link">
+                <span>▥</span> Reportes
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <strong id="userName">Usuario</strong>
+                <span id="userRole">Administrador</span>
+            </div>
+            <button id="logoutButton" class="logout-button"
+                    type="button" title="Cerrar sesión">↪</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Gestión empresarial / Clientes</p>
+                <h1>Clientes</h1>
+                <p class="subtitle">
+                    Administra la información y los datos de tus clientes.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="connection-status">
+                    <span class="status-dot"></span>
+                    Sistema conectado
+                </span>
+                <div class="topbar-avatar" id="topbarAvatar">U</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total de clientes</span>
+                    <span class="stat-icon cyan">♙</span>
+                </div>
+                <strong id="totalClientes">0</strong>
+                <p>Clientes registrados</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Clientes activos</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <strong id="clientesActivos">0</strong>
+                <p>Disponibles en el sistema</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Clientes inactivos</span>
+                    <span class="stat-icon orange">○</span>
+                </div>
+                <strong id="clientesInactivos">0</strong>
+                <p>Desactivados temporalmente</p>
+            </article>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Directorio de clientes</h2>
+                    <p>Consulta, registra y administra tus contactos.</p>
+                </div>
+
+                <button id="newClientButton" class="primary-button"
+                        type="button">
+                    <span>＋</span> Nuevo cliente
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchClient"
+                           placeholder="Buscar por nombre, documento o correo..."
+                           autocomplete="off">
+                </div>
+
+                <select id="statusFilter" aria-label="Filtrar por estado">
+                    <option value="todos">Todos los estados</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
+                </select>
+
+                <button id="refreshButton" class="secondary-button"
+                        type="button">↻ Actualizar</button>
+            </div>
+
+            <div id="messageBox" class="message-box" role="status"
+                 aria-live="polite" hidden></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CLIENTE</th>
+                            <th>DOCUMENTO</th>
+                            <th>CONTACTO</th>
+                            <th>ESTADO</th>
+                            <th>REGISTRO</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                        <tr>
+                            <td colspan="6" class="table-message">
+                                Cargando clientes...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="tableCount">Cargando registros...</span>
+                <span>Datos de tu empresa</span>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="clientModal" hidden>
+        <section class="modal" role="dialog" aria-modal="true"
+                 aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Nuevo cliente</h2>
+                    <p>Completa los datos del cliente.</p>
+                </div>
+                <button type="button" id="closeModalButton"
+                        class="close-button" aria-label="Cerrar">×</button>
+            </div>
+
+            <form id="clientForm">
+                <input type="hidden" id="clientId">
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="clientName">Nombre completo *</label>
+                        <input type="text" id="clientName" maxlength="150"
+                               placeholder="Ej. Juan Pérez"
+                               autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientDocument">Documento</label>
+                        <input type="text" id="clientDocument" maxlength="30"
+                               placeholder="DNI o RUC">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPhone">Teléfono</label>
+                        <input type="tel" id="clientPhone" maxlength="25"
+                               placeholder="Número de contacto"
+                               autocomplete="tel">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="clientEmail">Correo electrónico</label>
+                        <input type="email" id="clientEmail" maxlength="150"
+                               placeholder="cliente@empresa.com"
+                               autocomplete="email">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="clientAddress">Dirección</label>
+                        <input type="text" id="clientAddress" maxlength="255"
+                               placeholder="Dirección del cliente"
+                               autocomplete="street-address">
+                    </div>
+                </div>
+
+                <p class="form-note">Los campos con * son obligatorios.</p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelModalButton"
+                            class="secondary-button">Cancelar</button>
+                    <button type="submit" id="saveClientButton"
+                            class="primary-button">Guardar cliente</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synkora | Panel operativo</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="brand">
+                <span class="brand-icon">S</span>
+                <span>synkora</span>
+            </a>
+
+            <p class="menu-label">MENÚ PRINCIPAL</p>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <span>▦</span> Panel operativo
+                </a>
+                <a href="inventario.html" class="menu-item">
+                    <span>▤</span> Inventario
+                </a>
+                <a href="ventas.html" class="menu-item">
+                    <span>↗</span> Ventas
+                </a>
+                <a href="historial-ventas.html" class="menu-item">
+                    <span>◷</span> Historial de ventas
+                </a>
+                <a href="clientes.html" class="menu-item">
+                    <span>♙</span> Clientes
+                </a>
+                <a href="#" class="menu-item">
+                    <span>◷</span> Gastos
+                </a>
+                <a href="#" class="menu-item">
+                    <span>▥</span> Reportes
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <strong id="userName">Usuario</strong>
+                    <span id="userRole">Miembro</span>
+                </div>
+                <button id="btnLogout" class="logout" title="Cerrar sesión">↗</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PANEL DE CONTROL</p>
+                    <h1>Panel operativo</h1>
+                    <p class="muted">Bienvenido a Synkora. Aquí comienza el control de tu negocio.</p>
+                </div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Sistema activo
+                </div>
+            </header>
+
+            <section class="welcome-card">
+                <div>
+                    <span class="welcome-tag">SYNKORA BUSINESS</span>
+                    <h2>Tu negocio, bajo control.</h2>
+                    <p>Administra tus operaciones desde un solo lugar.</p>
+                </div>
+                <div class="welcome-decoration">S</div>
+            </section>
+
+            <section class="section-heading">
+                <div>
+                    <h2>Resumen general</h2>
+                    <p class="muted">Indicadores principales de tu negocio.</p>
+                </div>
+                <span class="period">Vista general</span>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Productos registrados</span>
+                        <span class="stat-icon cyan">▦</span>
+                    </div>
+                    <strong id="totalProductos">—</strong>
+                    <p>Productos en inventario</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock bajo</span>
+                        <span class="stat-icon orange">!</span>
+                    </div>
+                    <strong id="stockBajo">—</strong>
+                    <p>Productos por revisar</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Ventas</span>
+                        <span class="stat-icon purple">↗</span>
+                    </div>
+                    <strong>Próximamente</strong>
+                    <p>Módulo pendiente de conexión</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Clientes</span>
+                        <span class="stat-icon green">♙</span>
+                    </div>
+                    <strong>Próximamente</strong>
+                    <p>Módulo pendiente de conexión</p>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Estado del sistema</h2>
+                            <p class="muted">Componentes de Synkora</p>
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+
+                    <div class="system-row">
+                        <span class="system-icon">01</span>
+                        <div>
+                            <strong>Autenticación</strong>
+                            <p>Inicio de sesión y acceso</p>
+                        </div>
+                        <span class="tag-success">Configurado</span>
+                    </div>
+
+                    <div class="system-row">
+                        <span class="system-icon">02</span>
+                        <div>
+                            <strong>Inventario</strong>
+                            <p id="inventoryStatus">Conexión pendiente</p>
+                        </div>
+                        <span class="tag-pending" id="inventoryTag">En progreso</span>
+                    </div>
+
+                    <div class="system-row">
+                        <span class="system-icon">03</span>
+                        <div>
+                            <strong>Inteligencia artificial</strong>
+                            <p>Próxima etapa del proyecto</p>
+                        </div>
+                        <span class="tag-pending">Pendiente</span>
+                    </div>
+                </article>
+
+                <article class="panel ai-panel">
+                    <div class="ai-icon">✳</div>
+                    <p class="eyebrow">SYNKORA AI</p>
+                    <h2>Decisiones más inteligentes.</h2>
+                    <p class="muted">
+                        Estamos preparando herramientas para ayudarte a detectar
+                        patrones y entender mejor tu negocio.
+                    </p>
+                    <span class="coming-soon">PRÓXIMAMENTE</span>
+                </article>
+            </section>
+
+            <p class="footer-text">
+                © 2026 Synkora · Gestión inteligente para tu negocio
+            </p>
+        </main>
+    </div>
+
+    <div id="mensaje" class="toast" role="status"></div>
+</body>
+</html>

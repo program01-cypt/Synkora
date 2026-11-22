@@ -1,0 +1,26 @@
+# Credenciales
+.env
+**/.env
+*.pem
+*.key
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Configuracion local
+.vscode/
+
+# Archivos temporales
+*.log
+npm-debug.log*
+.DS_Store
+
+# Archivos generados
+dist/
+build/
+coverage/
+
+# Scripts locales con credenciales de prueba
+backend/crearUsuarioPrueba.js
+backend/restablecer.js

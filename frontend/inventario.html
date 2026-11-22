@@ -1,0 +1,354 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synkora | Inventario</title>
+
+    <link rel="stylesheet" href="css/inventario.css">
+    <script src="js/inventario.js" defer></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-icon">S</span>
+            synkora
+        </a>
+
+        <p class="menu-label">MENÃš PRINCIPAL</p>
+
+      <nav class="menu">
+    <a href="dashboard.html" class="menu-item">â–¦ Dashboard</a>
+    <a href="inventario.html" class="menu-item active">â–¤ Inventario</a>
+    <a href="ventas.html" class="menu-item">â†— Ventas</a>
+    <a href="historial-ventas.html" class="menu-item">â—· Historial de ventas</a>
+    <a href="clientes.html" class="menu-item">â™™ Clientes</a>
+    <a href="gastos.html" class="menu-item">â—· Gastos</a>
+    <a href="reportes.html" class="menu-item">â–¥ Reportes</a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <div class="avatar" id="userAvatar">U</div>
+
+            <div class="user-info">
+                <strong id="userName">Usuario</strong>
+                <span id="userRole">Miembro</span>
+            </div>
+
+            <button id="btnLogout" title="Cerrar sesiÃ³n" type="button">
+                â†—
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">GESTIÃ“N DEL NEGOCIO</p>
+                <h1>Inventario</h1>
+                <p class="muted">
+                    Administra los productos y controla tus existencias.
+                </p>
+            </div>
+
+            <button class="primary-button" id="btnNuevo" type="button">
+                + Nuevo producto
+            </button>
+        </header>
+
+        <!-- RESUMEN DEL INVENTARIO -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Productos registrados</span>
+                <strong id="totalProductos">â€”</strong>
+                <small>Productos en tu empresa</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Stock bajo</span>
+                <strong id="totalStockBajo">â€”</strong>
+                <small>Igual o inferior al mÃ­nimo</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Valor de compra del stock</span>
+                <strong id="valorInventario">â€”</strong>
+                <small>Costo estimado de existencias</small>
+            </article>
+        </section>
+
+        <!-- TABLA DE PRODUCTOS -->
+        <section class="panel">
+            <div class="toolbar">
+                <div>
+                    <h2>Todos los productos</h2>
+                    <p class="muted">
+                        InformaciÃ³n actualizada desde tu base de datos.
+                    </p>
+                </div>
+
+                <input
+                    id="busqueda"
+                    type="search"
+                    placeholder="Buscar por nombre, cÃ³digo o categorÃ­a..."
+                    aria-label="Buscar productos"
+                >
+            </div>
+
+            <div id="mensaje" class="message" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>CÃ³digo</th>
+                            <th>CategorÃ­a</th>
+                            <th>Stock</th>
+                            <th>Compra</th>
+                            <th>Venta</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaProductos">
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Cargando productos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-footer" id="contadorProductos">
+                Cargando...
+            </p>
+        </section>
+
+        <!-- ALERTAS DE STOCK -->
+        <section class="panel alerts-panel">
+            <div class="toolbar">
+                <div>
+                    <h2>Alertas de stock bajo</h2>
+                    <p class="muted">
+                        Productos activos que necesitan reposiciÃ³n.
+                    </p>
+                </div>
+
+                <span class="alert-icon">!</span>
+            </div>
+
+            <div id="listaAlertas" class="alerts-list">
+                <p class="empty">Consultando alertas...</p>
+            </div>
+        </section>
+
+        <footer>
+            Â© 2026 Synkora Â· GestiÃ³n inteligente para tu negocio
+        </footer>
+    </main>
+
+    <!-- MODAL PARA REGISTRAR PRODUCTOS -->
+    <dialog id="modalProducto">
+        <form id="formProducto">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">INVENTARIO</p>
+                    <h2>Registrar producto</h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="btnCerrar"
+                    class="close-button"
+                    aria-label="Cerrar"
+                >
+                    Ã—
+                </button>
+            </div>
+
+            <p class="muted modal-description">
+                Completa los datos para registrar un nuevo producto.
+            </p>
+
+            <div class="form-grid">
+                <label class="full-width">
+                    Nombre del producto *
+                    <input
+                        name="nombre"
+                        required
+                        maxlength="150"
+                        placeholder="Ej. Taladro inalÃ¡mbrico"
+                    >
+                </label>
+
+                <label>
+                    CÃ³digo
+                    <input
+                        name="codigo"
+                        maxlength="80"
+                        placeholder="Ej. TAL-002"
+                    >
+                </label>
+
+                <label>
+                    CategorÃ­a
+                    <input
+                        name="categoria"
+                        maxlength="100"
+                        placeholder="Ej. Herramientas"
+                    >
+                </label>
+
+                <label class="full-width">
+                    DescripciÃ³n
+                    <textarea
+                        name="descripcion"
+                        rows="2"
+                        placeholder="Detalles del producto"
+                    ></textarea>
+                </label>
+
+                <label>
+                    Precio de compra (S/) *
+                    <input
+                        name="costo_compra"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Precio de venta (S/) *
+                    <input
+                        name="precio_venta"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Stock inicial *
+                    <input
+                        name="stock"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Stock mÃ­nimo *
+                    <input
+                        name="stock_minimo"
+                        type="number"
+                        min="0"
+                        step="1"
+                        value="5"
+                        required
+                    >
+                </label>
+            </div>
+
+            <p
+                id="mensajeFormulario"
+                class="message"
+                role="status"
+            ></p>
+
+            <div class="modal-actions">
+                <button
+                    type="button"
+                    id="btnCancelar"
+                    class="secondary-button"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="btnGuardar"
+                    class="primary-button"
+                >
+                    Guardar producto
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+<!-- MODAL PARA VER EL HISTORIAL DE MOVIMIENTOS -->
+<dialog id="modalHistorial">
+    <div class="modal-header">
+        <div>
+            <p class="eyebrow">CONTROL DE EXISTENCIAS</p>
+            <h2>Historial de movimientos</h2>
+            <p class="muted" id="nombreProductoHistorial">
+                Producto seleccionado
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="btnCerrarHistorial"
+            class="close-button"
+            aria-label="Cerrar historial"
+        >
+            Ã—
+        </button>
+    </div>
+
+    <div id="mensajeHistorial" class="message" role="status"></div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Responsable</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaHistorial">
+                <tr>
+                    <td colspan="5" class="empty">
+                        Selecciona un producto para consultar sus movimientos.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="table-footer" id="contadorHistorial">
+        0 movimientos
+    </p>
+
+    <div class="modal-actions">
+        <button
+            type="button"
+            id="btnCerrarHistorialAbajo"
+            class="secondary-button"
+        >
+            Cerrar
+        </button>
+    </div>
+</dialog>
+</body>
+</html>
+
+</body>
+</html>
